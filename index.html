@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parking count around 9–15 Bruce Street, Kensington – Thursday 10 December 2026</title>
+<style>
+:root{
+  --ink:#1d2327;--muted:#5d666d;--line:#d9dde0;--paper:#fbfaf7;--card:#fff;
+  --road:#ffffff;--roadEdge:#c9cdd1;--bldg:#e3e1dc;--bldgEdge:#c4c1ba;
+  --site:#9d9a94;--home:#3d6fb4;--homeFill:#c9d9ef;--mill:#e9dfb8;--millEdge:#cbbd86;
+  --pin:#1d2327;--pinOn:#c8372d;--accent:#c8372d;
+}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+header{padding:20px 24px 8px;max-width:1640px;margin:0 auto}
+h1{font-size:1.45rem;line-height:1.25;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0}
+.draft{display:inline-block;margin-top:10px;background:#fff4d6;border:1px solid #ecd48a;color:#6b5410;border-radius:6px;padding:4px 10px;font-size:.85rem}
+main{max-width:1640px;margin:0 auto;padding:8px 24px 32px;display:grid;grid-template-columns:minmax(0,2.5fr) minmax(300px,1fr);gap:20px;align-items:start}
+.mapwrap{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#map{display:block;width:100%;height:auto;touch-action:manipulation;cursor:grab} #map.drag{cursor:grabbing}
+.zoom{display:inline-flex;gap:4px;align-items:center;margin-left:auto} .zoom button{padding:2px 10px;font-size:1rem;line-height:1.4} .zoom span{font-size:.8rem;color:var(--muted);margin-right:4px}
+.bg{fill:#f1efe9}
+.millzone{fill:var(--mill);opacity:.55}
+.rd{fill:none;stroke:var(--road);stroke-width:22;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 .6px var(--roadEdge))}
+.ln{fill:none;stroke:var(--road);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 .5px var(--roadEdge))}
+.fw{fill:none;stroke:#dcd7cb;stroke-width:16;stroke-linecap:round;stroke-dasharray:2 0}
+.b{fill:var(--bldg);stroke:var(--bldgEdge);stroke-width:.8}
+.b.home{fill:var(--homeFill);stroke:var(--home);stroke-width:1.2}
+.b.site{fill:var(--site);stroke:#7d1f18;stroke-width:1.4}
+.b.mill{fill:#ddcf98;stroke:var(--millEdge)}
+.st{font:600 9.5px system-ui,sans-serif;fill:#8a9096;letter-spacing:.12em}
+.lnl{font:italic 9px system-ui,sans-serif;fill:#9aa0a5}
+.fwl{font:600 9px system-ui,sans-serif;fill:#a59f90;letter-spacing:.15em}
+.mlbl{font:600 12px system-ui,sans-serif;fill:#7b6c33}
+.sitel{font:700 10px system-ui,sans-serif;fill:#fff}
+.sm{font:9px system-ui,sans-serif;fill:#6c7277}
+.hm{font:700 9.5px system-ui,sans-serif;fill:var(--home)}
+.north path{fill:var(--ink)} .north text{font:700 11px system-ui;fill:var(--ink)}
+.scale line{stroke:var(--ink);stroke-width:1.5} .scale text{font:10px system-ui;fill:var(--ink)}
+.leg{stroke:#1f6f8b;stroke-width:3;stroke-linecap:round;fill:none;opacity:.85}
+.leg.gap{stroke:#8a9096;stroke-dasharray:3 6;stroke-width:2.5}
+.arw{fill:#1f6f8b}
+.pin{cursor:pointer}
+.spot .cone{fill:var(--pin);opacity:.16}
+.spot circle{fill:var(--pin)}
+.spot line{stroke:var(--pin);stroke-width:1.2;opacity:.6}
+.spot.hid{display:none} .spot.hid.on{display:inline}
+.spot.on .cone{fill:var(--pinOn);opacity:.35}
+.pin circle,.pin rect{fill:var(--pin);stroke:#fff;stroke-width:2}
+.pin text{font:700 11.5px system-ui;fill:#fff;pointer-events:none}
+.pin:hover circle,.pin:hover rect{fill:#3b4650}
+.pin.early rect{fill:#8a5a00}
+.pin.on circle,.pin.on rect{fill:var(--pinOn)}
+.pin:focus{outline:none} .pin:focus-visible circle{stroke:#ffd34d;stroke-width:3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:10px 14px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.2)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.panel figure{margin:0;background:#111;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+.panel figure img{max-width:100%;max-height:100%;display:block}
+.pbody{padding:14px 16px 16px}
+.pnum{font-size:.8rem;font-weight:700;letter-spacing:.06em;color:#2e8b57;text-transform:uppercase}
+.pwhere{font-weight:650;font-size:1.05rem;margin:2px 0 4px}
+.pcap{margin:0 0 8px}
+.pmeta{font-size:.82rem;color:var(--muted)}
+.nav{display:flex;gap:8px;margin-top:12px}
+button{font:inherit;font-size:.9rem;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+button:hover{background:#f3f3f1}
+.tray{grid-column:1/-1}
+.tray h2,.context h2{font-size:1.05rem;margin:0 0 4px}
+.tray p{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.thumbs button{padding:0;border-radius:8px;overflow:hidden;position:relative;aspect-ratio:3/4;background:#ddd}
+.thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button b{position:absolute;left:6px;top:6px;background:var(--pin);color:#fff;border-radius:999px;font-size:.75rem;min-width:22px;height:22px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.thumbs button.on{outline:3px solid var(--pinOn)}
+.context{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:.92rem}
+.context p{margin:6px 0}
+footer{max-width:1640px;margin:0 auto;padding:0 24px 28px;color:var(--muted);font-size:.8rem}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+#lb img{max-width:96vw;max-height:94vh}
+#lb.show{display:flex}
+@media (max-width:860px){
+  main{grid-template-columns:1fr;padding:8px 12px 24px}
+  header{padding:16px 14px 6px}
+  .panel{position:static}
+  .panel figure{aspect-ratio:auto;max-height:70vh}
+}
+@media print{
+  .nav,#lb,.draft{display:none!important}
+  .panel{position:static}
+}
+
+.kerb{fill:none;stroke-width:5;stroke-linecap:round;cursor:pointer}
+.kerb.full{stroke:#b3261e} .kerb.some{stroke:#e8833a}
+.kerb.hl{stroke:#2e8b57}
+.badge.hl rect{fill:#2e8b57}
+.pin.on circle{fill:#2e8b57} .spot.on .cone{fill:#2e8b57;opacity:.35} .spot.on circle{fill:#2e8b57}
+.cpark.on .cpbox{fill:#2e8b57} .cpark.on .carpark{fill:#d4ecdc;stroke:#2e8b57}
+tr[data-sec].hl{background:#e6f3eb}
+.b.site{fill:#9d9a94;stroke:#5f5c57;stroke-width:1.2} .sitel{fill:#fff}
+.halo{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.st{font:600 9.5px system-ui,sans-serif;fill:#6f767c;letter-spacing:.12em}
+.badge rect{stroke:#fff;stroke-width:1.5} .badge.full rect{fill:#b3261e} .badge.some rect{fill:#e8833a}
+.badge text{font:700 10px system-ui;fill:#fff} .badge{cursor:pointer}
+.carpark{fill:#d9d6cf;stroke:#8a9096;stroke-width:1;stroke-dasharray:3 2}
+.cpark{cursor:pointer} .cpbox{fill:#1f5f8b;stroke:#fff;stroke-width:1.5} .cpP{font:800 12px system-ui;fill:#fff}
+.cpark:hover .carpark{fill:#c7dceb;stroke:#1f5f8b} .cpark.on .cpbox{fill:#2e8b57} .cpark:focus{outline:none} .cpark:focus-visible .cpbox{stroke:#ffd34d;stroke-width:3}
+#cones{pointer-events:none}
+.gstrip[hidden]{display:none!important} .gstrip{display:flex;gap:6px;padding:8px 10px 0;overflow-x:auto} .gstrip button{padding:0;border-radius:4px;overflow:hidden;flex:0 0 64px;height:44px;border:2px solid transparent;background:#ddd} .gstrip button img{width:100%;height:100%;object-fit:cover;display:block} .gstrip button.on{border-color:#c8372d}
+.linkbtn{background:none;border:0;padding:0;color:#1f5f8b;text-decoration:underline;font-size:inherit;cursor:pointer}
+.cpl{font:italic 8.5px system-ui;fill:#5d666d}
+.summary{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+.stat b{display:block;font-size:1.5rem;line-height:1.1}
+.stat span{font-size:.82rem;color:var(--muted)}
+.counts{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto}
+.counts h2{font-size:1.05rem;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:650;color:var(--muted);font-size:.8rem}
+td.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:650}
+tr[data-sec]{cursor:pointer} tr[data-sec]:hover,tr.hl{background:#f6f2ea}
+tfoot td{font-weight:700;border-bottom:0}
+.sw2{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.sw2.full{background:#b3261e} .sw2.some{background:#e8833a}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+#lb img{max-width:96vw;max-height:94vh} #lb.show{display:flex}
+@media (max-width:860px){main{grid-template-columns:1fr;padding:8px 12px 24px}header{padding:16px 14px 6px}.panel{position:static}}
+</style></head><body>
+<header>
+<h1>Parking count around 9–15 Bruce Street, Kensington</h1>
+<p class="sub">Every kerb on Bruce, Elizabeth, Fink and Barrett Streets, filmed and counted on Thursday 10 December 2026 between 10:35 and 11:01 am. Each coloured kerb shows parked vehicles out of the spaces on that stretch. Click a kerb or a numbered pin for details.</p>
+<div class="summary">
+<div class="stat"><b>133</b><span>vehicles parked</span></div>
+<div class="stat"><b>3</b><span>empty marked bays</span></div>
+<div class="stat"><b>98%</b><span>of on-street spaces taken</span></div>
+</div>
+</header>
+<main>
+<section><div class="mapwrap"><svg id="map" viewBox="38 28 636 508" data-base="38 28 636 508" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Street map of the block around 9 to 15 Bruce Street, Kensington, with numbered photo locations">
+<rect x="-200" y="-200" width="1200" height="1000" class="bg"/>
+<polygon class="millzone" points="-137.3,-106.6 59.8,-97.7 70.4,-57.7 75.7,4.4 103.8,102.1 130.2,202.0 158.4,295.3 186.6,395.2 204.2,459.5 -137.3,459.5"/>
+<polyline class="rd" points="58.1,-97.7 54.6,-79.9 58.1,-64.4 68.6,-26.6 75.7,4.4 103.8,102.1 130.2,202.0 158.4,295.3 186.6,395.2 207.7,477.3 213.0,492.8"/>
+<polyline class="rd" points="158.4,295.3 170.7,295.3 420.6,333.0 580.8,355.2 593.1,357.4 600.2,359.6 603.7,364.1 607.2,373.0 616.0,424.0 616.0,430.7"/>
+<polyline class="rd" points="420.6,333.0 420.6,313.0 396.0,230.9 367.8,131.0 348.5,57.7 341.4,33.3 318.6,-42.2 316.8,-57.7"/>
+<polyline class="rd" points="103.8,102.1 116.2,102.1 355.5,135.4 367.8,131.0"/>
+<polyline class="rd" points="-84.5,-124.3 -63.4,-115.4 58.1,-97.7 169.0,-79.9 316.8,-57.7 330.9,-57.7 374.9,-51.1 441.8,-42.2 517.4,-40.0 584.3,-35.5"/>
+<polyline class="rd" points="616.0,430.7 609.0,441.8 586.1,459.5 572.0,472.9 561.4,521.7 550.9,537.2"/>
+<polyline class="rd" points="-84.5,452.9 35.2,466.2 135.5,479.5 213.0,492.8 404.8,517.3 484.0,526.1 533.3,530.6 561.4,539.5 624.8,543.9 730.4,561.7 813.1,572.8"/>
+<polyline class="rd" points="526.2,-57.7 517.4,-40.0"/>
+<polyline class="ln" points="130.2,202.0 144.3,199.8 383.7,233.1 396.0,230.9"/>
+<polyline class="ln" points="75.7,4.4 88.0,6.7 327.4,40.0 341.4,33.3"/>
+<polyline class="ln" points="186.6,395.2 198.9,397.4 577.3,450.7 596.6,452.9"/>
+<polyline class="fw" points="751.5,603.8 742.7,452.9 732.2,370.7 725.1,330.8 663.5,22.2 654.7,-28.9 645.9,-102.1 644.2,-128.8"/>
+<polyline class="fw" points="689.9,-124.3 693.4,0.0 770.9,390.7 786.7,603.8"/>
+<polygon class="b" points="253.4,348.5 193.6,339.7 195.4,328.6 184.8,326.3 183.0,319.7 188.3,313.0 257.0,324.1"><title>43 Elizabeth</title></polygon>
+<polygon class="b" points="207.7,401.8 227.0,466.2 249.9,468.4 350.2,481.7 357.3,421.8"><title>358 Arden</title></polygon>
+<polygon class="b" points="487.5,439.6 547.4,450.7 545.6,470.6 536.8,477.3 482.2,470.6"><title>Building</title></polygon>
+<polygon class="b" points="397.8,346.3 397.8,344.1 498.1,357.4 498.1,359.6 489.3,421.8 487.5,430.7 487.5,432.9 387.2,419.6"><title>Building</title></polygon>
+<polygon class="b" points="378.4,499.5 389.0,426.2 357.3,421.8 350.2,481.7 348.5,495.1"><title>350 Arden</title></polygon>
+<polygon class="b" points="387.2,419.6 357.3,415.1 367.8,353.0 367.8,341.9 397.8,346.3"><title>28-32 Bruce</title></polygon>
+<polygon class="b" points="288.6,406.3 269.3,401.8 276.3,357.4 278.1,335.2 279.8,326.3 299.2,328.6 297.4,341.9 288.6,401.8"><title>10-12 Bruce</title></polygon>
+<polygon class="b" points="191.8,472.9 172.5,406.3 158.4,408.5 160.2,415.1 172.5,455.1 169.0,455.1 172.5,470.6"><title>Building</title></polygon>
+<polygon class="b" points="89.8,364.1 139.0,350.8 147.8,381.8 125.0,388.5 103.8,395.2 98.6,395.2"><title>Building</title></polygon>
+<polygon class="b" points="126.7,244.2 140.8,295.3 103.8,306.4 98.6,288.6 86.2,290.8 75.7,253.1 86.2,250.9 84.5,239.8 91.5,237.5 91.5,239.8 105.6,235.3 107.4,244.2 110.9,242.0 112.6,246.4"><title>Building</title></polygon>
+<polygon class="b" points="103.8,395.2 121.4,464.0 147.8,466.2 146.1,459.5 154.9,457.3 158.4,455.1 156.6,448.4 151.4,444.0 142.6,446.2 133.8,417.4 135.5,417.4 137.3,419.6 160.2,415.1 158.4,408.5 154.9,390.7 128.5,399.6 125.0,388.5"><title>Building</title></polygon>
+<polygon class="b" points="200.6,366.3 249.9,375.2 251.7,375.2 248.2,399.6 207.7,392.9 211.2,381.8 200.6,379.6 197.1,366.3"><title>51 Elizabeth</title></polygon>
+<polygon class="b" points="253.4,348.5 249.9,375.2 200.6,366.3 202.4,355.2 193.6,353.0 188.3,339.7 193.6,339.7"><title>47 Elizabeth</title></polygon>
+<polygon class="b" points="269.3,335.2 262.2,379.6 255.2,377.4 258.7,353.0 255.2,353.0 258.7,333.0"><title>6 Bruce</title></polygon>
+<polygon class="b" points="278.1,335.2 276.3,357.4 272.8,357.4 271.0,379.6 262.2,379.6 269.3,335.2"><title>8 Bruce</title></polygon>
+<polygon class="b" points="334.4,337.4 323.8,410.7 311.5,408.5 311.5,404.0 288.6,401.8 297.4,341.9 311.5,344.1 313.3,335.2"><title>Building</title></polygon>
+<polygon class="b" points="357.3,415.1 323.8,410.7 334.4,337.4 355.5,339.7 353.8,350.8 367.8,353.0"><title>Building</title></polygon>
+<polygon class="b" points="487.5,432.9 487.5,430.7 489.3,421.8 496.3,421.8 494.6,435.1"><title>Building</title></polygon>
+<polygon class="b" points="389.0,426.2 408.3,430.7 401.3,503.9 378.4,499.5"><title>348 Arden</title></polygon>
+<polygon class="b" points="408.3,430.7 401.3,503.9 478.7,512.8 482.2,470.6 487.5,439.6"><title>330 Arden</title></polygon>
+<polygon class="b" points="181.3,515.0 133.8,506.2 133.8,497.3 66.9,486.2 45.8,484.0 95.0,552.8 96.8,555.0 172.5,566.1 179.5,526.1"><title>345 Arden</title></polygon>
+<polygon class="b" points="512.2,255.3 554.4,259.7 559.7,270.8 550.9,335.2 501.6,328.6 508.6,281.9"><title>43 Bruce</title></polygon>
+<polygon class="b" points="508.6,281.9 501.6,328.6 436.5,319.7 424.2,270.8"><title>35 Barrett</title></polygon>
+<polygon class="b" points="512.2,255.3 508.6,281.9 424.2,270.8 415.4,242.0 433.0,244.2 459.4,246.4"><title>31 Barrett</title></polygon>
+<polygon class="b" points="484.0,215.3 485.8,197.6 561.4,208.7 554.4,259.7 512.2,255.3 515.7,219.8"><title>Building</title></polygon>
+<polygon class="b" points="459.4,246.4 464.6,213.1 484.0,215.3 515.7,219.8 512.2,255.3"><title>Building</title></polygon>
+<polygon class="b" points="466.4,195.4 464.6,213.1 459.4,246.4 433.0,244.2 438.2,208.7 404.8,204.2 399.5,186.5 404.8,186.5"><title>33 Barrett</title></polygon>
+<polygon class="b" points="561.4,208.7 485.8,197.6 466.4,195.4 404.8,186.5 408.3,157.6 485.8,168.7 489.3,148.7 545.6,157.6 540.3,193.1 563.2,197.6"><title>Building</title></polygon>
+<polygon class="b" points="557.9,122.1 566.7,122.1 572.0,148.7 563.2,151.0"><title>Building</title></polygon>
+<polygon class="b" points="381.9,126.5 378.4,115.4 373.1,91.0 369.6,82.1 433.0,91.0 554.4,108.8 547.4,157.6 545.6,157.6 489.3,148.7 425.9,139.9 427.7,133.2"><title>Building</title></polygon>
+<polygon class="b" points="304.5,157.6 304.5,148.7 348.5,155.4 359.0,186.5 353.8,224.2 295.7,217.6"><title>30 Barrett</title></polygon>
+<polygon class="b" points="237.6,197.6 244.6,144.3 271.0,148.7 271.0,153.2 304.5,157.6 295.7,217.6 285.1,215.3 286.9,206.5"><title>8 Fink</title></polygon>
+<polygon class="b" points="174.2,199.8 174.2,193.1 184.8,195.4 184.8,202.0"><title>Building</title></polygon>
+<polygon class="b" points="195.4,202.0 197.1,190.9 186.6,188.7 193.6,142.1 204.2,144.3 205.9,131.0 246.4,137.6 244.6,144.3 237.6,197.6 235.8,208.7"><title>6 Fink</title></polygon>
+<polygon class="b" points="389.0,266.4 369.6,264.2 371.4,253.1 364.3,250.9 366.1,237.5 369.6,235.3 381.9,237.5"><title>Building</title></polygon>
+<polygon class="b" points="320.3,301.9 327.4,246.4 364.3,250.9 371.4,253.1 369.6,264.2 367.8,277.5 394.2,279.7 401.3,306.4 399.5,313.0"><title>6-38 Barrett</title></polygon>
+<polygon class="b site" points="279.8,295.3 281.6,279.7 283.4,264.2 286.9,248.6 290.4,224.2 329.1,228.7 327.4,246.4 320.3,301.9"><title>9-15 Bruce</title></polygon>
+<polygon class="b" points="281.6,279.7 279.8,295.3 262.2,293.0 264.0,277.5"><title>7 Bruce</title></polygon>
+<polygon class="b" points="283.4,264.2 281.6,279.7 264.0,277.5 265.8,262.0"><title>7 Bruce</title></polygon>
+<polygon class="b" points="265.8,262.0 269.3,246.4 286.9,248.6 283.4,264.2"><title>7 Bruce</title></polygon>
+<polygon class="b" points="228.8,233.1 235.8,235.3 234.1,250.9 260.5,255.3 257.0,268.6 244.6,268.6 241.1,286.4 221.8,284.2 223.5,264.2 225.3,250.9 227.0,250.9"><title>5 Bruce</title></polygon>
+<polygon class="b" points="248.2,219.8 255.2,222.0 255.2,219.8 267.5,219.8 265.8,237.5 244.6,235.3"><title>Building</title></polygon>
+<polygon class="b" points="230.6,215.3 239.4,215.3 237.6,219.8 248.2,219.8 244.6,235.3 228.8,233.1"><title>Building</title></polygon>
+<polygon class="b" points="193.6,222.0 160.2,215.3 154.9,215.3 156.6,204.2 207.7,210.9 205.9,222.0 193.6,219.8"><title>31 Elizabeth</title></polygon>
+<polygon class="b" points="158.4,226.4 160.2,215.3 193.6,222.0 197.1,224.2 197.1,230.9 191.8,228.7 191.8,233.1 177.8,230.9"><title>33 Elizabeth</title></polygon>
+<polygon class="b" points="161.9,242.0 163.7,230.9 207.7,237.5 205.9,248.6"><title>35 Elizabeth</title></polygon>
+<polygon class="b" points="205.9,257.5 218.2,259.7 214.7,284.2 211.2,284.2 211.2,286.4 202.4,281.9"><title>3 Bruce</title></polygon>
+<polygon class="b" points="193.6,255.3 205.9,257.5 202.4,281.9 198.9,281.9 198.9,284.2 190.1,281.9"><title>1a Bruce</title></polygon>
+<polygon class="b" points="181.3,253.1 193.6,255.3 190.1,281.9 186.6,279.7 186.6,281.9 177.8,279.7"><title>1 Bruce</title></polygon>
+<polygon class="b" points="181.3,253.1 177.8,279.7 176.0,279.7 174.2,279.7 169.0,277.5 165.4,266.4 167.2,255.3 169.0,255.3 169.0,250.9"><title>39 Elizabeth</title></polygon>
+<polygon class="b mill" points="59.8,568.3 66.9,566.1 70.4,563.9 54.6,526.1 49.3,530.6 42.2,532.8"><title>mill</title></polygon>
+<polygon class="b mill" points="12.3,399.6 3.5,401.8 -10.6,406.3 -19.4,335.2 -5.3,333.0 5.3,375.2"><title>mill</title></polygon>
+<polygon class="b mill" points="-121.4,-102.1 -49.3,-91.0 -33.4,-71.0 -33.4,-88.8 33.4,-79.9 52.8,-13.3 -7.0,22.2 -22.9,0.0 -14.1,35.5"><title>mill</title></polygon>
+<polygon class="b mill" points="19.4,257.5 40.5,335.2 8.8,344.1 0.0,346.3 -22.9,268.6"><title>mill</title></polygon>
+<polygon class="b mill" points="40.5,335.2 82.7,348.5 77.4,364.1 63.4,375.2 49.3,377.4 37.0,375.2 5.3,375.2 10.6,348.5"><title>mill</title></polygon>
+<polygon class="b mill" points="8.8,390.7 19.4,388.5 24.6,408.5 12.3,412.9 8.8,401.8 12.3,399.6"><title>mill</title></polygon>
+<polygon class="b mill" points="103.8,162.1 121.4,228.7 91.5,237.5 84.5,239.8 19.4,257.5 -22.9,268.6 -40.5,204.2 -33.4,202.0"><title>mill</title></polygon>
+<polygon class="b mill" points="-58.1,106.6 75.7,66.6 103.8,162.1 -33.4,202.0 -61.6,106.6"><title>mill</title></polygon>
+<polygon class="b mill" points="-72.2,53.3 -15.8,31.1 7.0,26.6 61.6,17.8 -58.1,106.6"><title>mill</title></polygon>
+<polygon class="b" points="220.0,-95.5 221.8,-106.6 237.6,-104.3 235.8,-93.2"><title>Building</title></polygon>
+<polygon class="b" points="186.6,-97.7 188.3,-108.8 218.2,-104.3 216.5,-93.2"><title>Building</title></polygon>
+<polygon class="b" points="399.5,-139.9 390.7,-79.9 389.0,-68.8 359.0,-73.3 369.6,-144.3"><title>Building</title></polygon>
+<polygon class="b" points="459.4,-73.3 499.8,-66.6 452.3,-62.2 450.6,-66.6 448.8,-68.8"><title>Building</title></polygon>
+<polygon class="b" points="461.1,-82.1 496.3,-77.7 498.1,-77.7 498.1,-66.6 459.4,-73.3"><title>Building</title></polygon>
+<polygon class="b" points="434.7,40.0 418.9,-17.8 420.6,-17.8 422.4,-24.4 443.5,-20.0 536.8,-6.7 545.6,55.5"><title>Building</title></polygon>
+<polygon class="b" points="364.3,59.9 434.7,68.8 433.0,91.0 369.6,82.1"><title>7 Barrett</title></polygon>
+<polygon class="b" points="371.4,13.3 415.4,20.0 422.4,22.2 434.7,68.8 364.3,59.9"><title>Building</title></polygon>
+<polygon class="b" points="350.2,2.2 346.7,-2.2 343.2,-8.9 394.2,-28.9 406.6,-8.9 417.1,13.3 371.4,13.3 359.0,4.4"><title>Building</title></polygon>
+<polygon class="b" points="174.2,13.3 70.4,-62.2 100.3,-71.0 156.6,-62.2 184.8,-57.7"><title>Building</title></polygon>
+<polygon class="b" points="223.5,-53.3 213.0,17.8 213.0,20.0 174.2,13.3 184.8,-57.7"><title>Building</title></polygon>
+<polygon class="b" points="269.3,79.9 339.7,91.0 345.0,119.9 264.0,106.6"><title>20 Barrett</title></polygon>
+<polygon class="b" points="274.6,37.7 327.4,44.4 339.7,91.0 269.3,79.9"><title>14-18 Barrett</title></polygon>
+<polygon class="b" points="234.1,31.1 274.6,37.7 269.3,79.9 264.0,106.6 225.3,102.1"><title>Building</title></polygon>
+<polygon class="b" points="195.4,24.4 184.8,93.2 121.4,84.4 103.8,20.0 105.6,11.1"><title>Building</title></polygon>
+<polygon class="b" points="225.3,102.1 184.8,95.5 184.8,93.2 195.4,24.4 234.1,31.1"><title>Building</title></polygon>
+<text class="fwl" x="667.0" y="159.8" text-anchor="middle" transform="rotate(-76 667.0 159.8)">CITYLINK</text>
+<text class="mlbl" x="66.9" y="248.6" text-anchor="middle" transform="rotate(-72 52.8 248.6)">Allied Pinnacle</text>
+<text class="mlbl" x="84.5" y="248.6" text-anchor="middle" transform="rotate(-72 70.4 248.6)">flour mill</text>
+<text class="sitel" x="306.2" y="262.0" text-anchor="middle">9–15</text>
+<text class="sm" x="265.8" y="397.4" text-anchor="middle">6 &amp; 8</text>
+<text class="sm" x="374.9" y="390.7" text-anchor="middle">28–32</text>
+<text class="sm" x="360.8" y="275.3" text-anchor="middle">6–38 Barrett</text>
+<text class="sm" x="242.9" y="275.3" text-anchor="middle">5</text>
+<text class="sm" x="274.6" y="275.3" text-anchor="middle">7</text>
+<text class="sm" x="179.5" y="226.4" text-anchor="middle">31–35</text>
+<g class="north" transform="translate(646,62)"><path d="M0,-22 L8,6 L0,0 L-8,6 Z"/><text y="22" text-anchor="middle">N</text></g>
+<g class="scale" transform="translate(54,520)"><line x1="0" y1="0" x2="100.0" y2="0"/><line x1="0" y1="-5" x2="0" y2="5"/><line x1="100.0" y1="-5" x2="100.0" y2="5"/><text x="50.0" y="-8" text-anchor="middle">50 m</text></g>
+<g id="cpark" class="cpark" tabindex="0" role="button" aria-label="Car park on Elizabeth Street: 8 photos"><polygon class="carpark" points="137.3,131.0 184.8,139.9 181.3,195.4 140.8,197.6"/><g transform="translate(161.9,160.3)"><rect x="-9" y="-9" width="18" height="18" rx="4" class="cpbox"/><text y="5" text-anchor="middle" class="cpP">P</text></g><text x="161.9" y="181.3" text-anchor="middle" class="cpl">car park</text></g>
+<g id="kerbs">
+<polyline class="kerb full" data-sec="BN1" points="170.1,287.9 409.4,323.4"><title>Bruce Street, north side, Elizabeth St to Barrett St: 17 parked, 0 empty</title></polyline>
+<polyline class="kerb full" data-sec="BN2" points="434.0,327.8 581.8,347.8 594.4,350.0"><title>Bruce Street, north side, Barrett St to the CityLink end: 10 parked, 0 empty</title></polyline>
+<polyline class="kerb some" data-sec="BS1" points="591.8,364.8 579.7,362.6 424.8,340.4"><title>Bruce Street, south side, CityLink end to opposite Barrett St: 8 parked, 1 empty</title></polyline>
+<polyline class="kerb full" data-sec="BS2" points="414.3,340.4 167.9,302.7"><title>Bruce Street, south side, opposite Barrett St to Elizabeth St: 21 parked, 0 empty</title></polyline>
+<polyline class="kerb full" data-sec="EE1" points="170.9,311.0 193.8,393.3 214.9,475.2 218.9,479.3"><title>Elizabeth Street, east side, Bruce St to Arden St: 4 parked, 0 empty</title></polyline>
+<polyline class="kerb full" data-sec="EW" points="202.1,485.8 200.4,479.2 179.4,397.2 151.2,297.4 123.0,204.0 103.6,126.1"><title>Elizabeth Street, west (mill) side, Arden St to Fink St: 26 parked, 0 empty</title></polyline>
+<polyline class="kerb some" data-sec="EE2" points="118.2,122.5 137.4,200.0 162.0,277.4"><title>Elizabeth Street, east side, Fink St to Bruce St: 8 parked, 1 empty</title></polyline>
+<polyline class="kerb full" data-sec="FS" points="120.4,111.7 354.5,142.8"><title>Fink Street, south side, Elizabeth St to Barrett St: 16 parked, 0 empty</title></polyline>
+<polyline class="kerb full" data-sec="FN" points="356.5,128.0 122.4,96.9"><title>Fink Street, north side, Barrett St to Elizabeth St: 7 parked, 0 empty</title></polyline>
+<polyline class="kerb some" data-sec="BW" points="365.9,148.5 388.8,232.9 411.7,317.2"><title>Barrett Street, west side, Fink St to Bruce St: 5 parked, 1 empty</title></polyline>
+<polyline class="kerb full" data-sec="BE" points="426.1,313.2 403.2,228.9 380.3,144.5"><title>Barrett Street, east side, Bruce St to Fink St: 11 parked, 0 empty</title></polyline>
+</g><g id="badges">
+<g class="badge full" data-sec="BN1" transform="translate(294.6,273.0)"><rect x="-20.0" y="-9" width="40.0" height="18" rx="9"/><text y="4" text-anchor="middle">17/17</text></g>
+<g class="badge full" data-sec="BN2" transform="translate(456.3,313.7)"><rect x="-20.0" y="-9" width="40.0" height="18" rx="9"/><text y="4" text-anchor="middle">10/10</text></g>
+<g class="badge some" data-sec="BS1" transform="translate(503.6,385.1)"><rect x="-13.8" y="-9" width="27.6" height="18" rx="9"/><text y="4" text-anchor="middle">8/9</text></g>
+<g class="badge full" data-sec="BS2" transform="translate(286.1,354.1)"><rect x="-20.0" y="-9" width="40.0" height="18" rx="9"/><text y="4" text-anchor="middle">21/21</text></g>
+<g class="badge full" data-sec="EE1" transform="translate(220.3,375.2)"><rect x="-13.8" y="-9" width="27.6" height="18" rx="9"/><text y="4" text-anchor="middle">4/4</text></g>
+<g class="badge full" data-sec="EW" transform="translate(147.2,345.7)"><rect x="-20.0" y="-9" width="40.0" height="18" rx="9"/><text y="4" text-anchor="middle">26/26</text></g>
+<g class="badge some" data-sec="EE2" transform="translate(169.0,190.7)"><rect x="-13.8" y="-9" width="27.6" height="18" rx="9"/><text y="4" text-anchor="middle">8/9</text></g>
+<g class="badge full" data-sec="FS" transform="translate(233.1,159.9)"><rect x="-20.0" y="-9" width="40.0" height="18" rx="9"/><text y="4" text-anchor="middle">16/16</text></g>
+<g class="badge full" data-sec="FN" transform="translate(171.4,86.2)"><rect x="-13.8" y="-9" width="27.6" height="18" rx="9"/><text y="4" text-anchor="middle">7/7</text></g>
+<g class="badge some" data-sec="BW" transform="translate(357.0,241.6)"><rect x="-13.8" y="-9" width="27.6" height="18" rx="9"/><text y="4" text-anchor="middle">5/6</text></g>
+<g class="badge full" data-sec="BE" transform="translate(444.2,254.0)"><rect x="-20.0" y="-9" width="40.0" height="18" rx="9"/><text y="4" text-anchor="middle">11/11</text></g>
+</g>
+<g id="streetnames"><text class="st halo" x="224.6" y="278.0" text-anchor="middle" transform="rotate(8.2 224.6 274.5)">BRUCE STREET</text><text class="st halo" x="552.1" y="386.3" text-anchor="middle" transform="rotate(8.4 552.1 382.8)">BRUCE ST</text><text class="st halo" x="92.0" y="174.0" text-anchor="middle" transform="rotate(74.2 92.0 170.5)">ELIZABETH ST</text><text class="st halo" x="159.8" y="416.3" text-anchor="middle" transform="rotate(74.5 159.8 412.8)">ELIZABETH ST</text><text class="st halo" x="246.7" y="91.5" text-anchor="middle" transform="rotate(7.0 246.7 88.0)">FINK STREET</text><text class="st halo" x="307.8" y="508.4" text-anchor="middle" transform="rotate(7.3 307.8 504.9)">ARDEN STREET</text><text class="lnl halo" x="265.3" y="220.1" text-anchor="middle" transform="rotate(7.9 265.3 216.6)">laneway</text><text class="st halo" x="352.5" y="81.2" text-anchor="middle" transform="rotate(-69 352.5 77.7)">BARRETT ST</text></g>
+<g id="pins"></g></svg>
+<div class="legend">
+<span class="zoom"><span>Zoom</span><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset">Reset</button></span>
+<span><i class="sw" style="background:var(--site)"></i>9–15 Bruce St (proposed church)</span>
+<span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="#b3261e" stroke-width="5" stroke-linecap="round"/></svg>Kerb full</span>
+<span><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="#e8833a" stroke-width="5" stroke-linecap="round"/></svg>One empty bay</span>
+<span><svg width="34" height="16"><rect x="1" y="1" width="32" height="14" rx="7" fill="#b3261e"/><text x="17" y="11.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle" font-family="system-ui">17/17</text></svg>Parked / spaces</span>
+<span><svg width="26" height="16"><path d="M8,8 L24,2 A16,16 0 0 1 24,14 Z" fill="#1d2327" opacity=".25"/><circle cx="8" cy="8" r="6" fill="#1d2327"/></svg>Still from the video, and the way the camera faced</span>
+<span><svg width="18" height="18"><rect x="1" y="1" width="16" height="16" rx="4" fill="#1f5f8b"/><text x="9" y="13.5" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" font-family="system-ui">P</text></svg>Car park (free to the public): click for 8 photos</span>
+</div></div></section>
+<aside class="panel" aria-live="polite">
+<figure id="fig"><img id="pimg" alt=""></figure><div class="gstrip" id="gstrip" hidden></div>
+<div class="pbody"><div class="pnum" id="pnum"></div><div class="pwhere" id="pwhere"></div><p class="pcap" id="pcap"></p><div class="pmeta" id="pmeta"></div>
+<div class="nav"><button id="prev">← Previous</button><button id="next">Next →</button></div></div>
+</aside>
+<section class="counts"><h2>Count by kerb</h2>
+<table><thead><tr><th>Street</th><th>Kerb</th><th style="text-align:right">Parked</th><th style="text-align:right">Empty bays</th><th>Filmed</th><th>Notes</th></tr></thead>
+<tbody><tr data-sec="BN1"><td><span class="sw2 full"></span>Bruce Street</td><td>north side, Elizabeth St to Barrett St</td><td class="num">17</td><td class="num">0</td><td>10:35 am</td><td>Driveways and the laneway entry are the only gaps.</td></tr><tr data-sec="BN2"><td><span class="sw2 full"></span>Bruce Street</td><td>north side, Barrett St to the CityLink end</td><td class="num">10</td><td class="num">0</td><td>10:36 am</td><td>Full to the end of the street.</td></tr><tr data-sec="BS1"><td><span class="sw2 some"></span>Bruce Street</td><td>south side, CityLink end to opposite Barrett St</td><td class="num">8</td><td class="num">1</td><td>10:37 am</td><td>One marked 2P bay empty, opposite Barrett St.</td></tr><tr data-sec="BS2"><td><span class="sw2 full"></span>Bruce Street</td><td>south side, opposite Barrett St to Elizabeth St</td><td class="num">21</td><td class="num">0</td><td>10:38 am</td><td>Past 9–15 Bruce St. Gaps are driveways only.</td></tr><tr data-sec="EE1"><td><span class="sw2 full"></span>Elizabeth Street</td><td>east side, Bruce St to Arden St</td><td class="num">4</td><td class="num">0</td><td>10:40 am</td><td>One bay had a roadworks sign standing in it.</td></tr><tr data-sec="EW"><td><span class="sw2 full"></span>Elizabeth Street</td><td>west (mill) side, Arden St to Fink St</td><td class="num">26</td><td class="num">0</td><td>10:42 am</td><td>No stopping across the mill entrance.</td></tr><tr data-sec="EE2"><td><span class="sw2 some"></span>Elizabeth Street</td><td>east side, Fink St to Bruce St</td><td class="num">8</td><td class="num">1</td><td>10:48 am</td><td>One marked 2P bay empty. Signs: 2P 7am–11pm Mon–Sun, Resident Permit Area 8 excepted.</td></tr><tr data-sec="FS"><td><span class="sw2 full"></span>Fink Street</td><td>south side, Elizabeth St to Barrett St</td><td class="num">16</td><td class="num">0</td><td>10:51 am</td><td>Gaps are driveways only.</td></tr><tr data-sec="FN"><td><span class="sw2 full"></span>Fink Street</td><td>north side, Barrett St to Elizabeth St</td><td class="num">7</td><td class="num">0</td><td>10:53 am</td><td>Empty kerb is loading zone and driveways. Loading zone and 2P apply 7am–7pm Mon–Fri only.</td></tr><tr data-sec="BW"><td><span class="sw2 some"></span>Barrett Street</td><td>west side, Fink St to Bruce St</td><td class="num">5</td><td class="num">1</td><td>10:58 am</td><td>Skip bins take part of the parking lane (usually there). One marked bay empty, just past them.</td></tr><tr data-sec="BE"><td><span class="sw2 full"></span>Barrett Street</td><td>east side, Bruce St to Fink St</td><td class="num">11</td><td class="num">0</td><td>11:00 am</td><td>Gaps are driveways only.</td></tr></tbody>
+<tfoot><tr><td colspan="2">Total</td><td class="num">133</td><td class="num">3</td><td colspan="2">About 98 in every 100 on-street spaces taken</td></tr></tfoot></table>
+</section>
+<section class="context"><h2>How this was counted</h2>
+<p>I filmed each side of each street while walking, then counted parked vehicles and empty marked bays from the footage, section by section. Driveways, loading zones, no-stopping areas and the mill entrance are not parking, so they are not counted as empty bays. A roadworks sign in one bay on Elizabeth Street and the skip bins in Barrett Street's parking lane are noted but not counted as available spaces.</p>
+<p>The fenced car park on Elizabeth Street near Fink Street, which is free to the public, was close to capacity. The only open area, along the back wall, couldn't be used without blocking in parked cars. It has no marked bays, so it is shown but not included in the totals. <button class="linkbtn" onclick="show(CPI,0);document.querySelector('.panel').scrollIntoView({behavior:'smooth',block:'nearest'})">See the 8 car park photos</button>, or click the P on the map.</p>
+<p>The applicant's Traffic Impact Assessment (TrafficAble, Rev 2, 28 November 2026, p. 5) estimates weekday on-street occupancy at about 70%, with more than 50 vacant spaces, from aerial images. This count found 3 empty bays across these four streets.</p>
+<p>Sign notes for weekends: the Fink Street loading zones and 2P limits apply 7am–7pm Monday to Friday only. Elizabeth Street's 2P limit (7am–11pm) applies every day, with Resident Permit Area 8 permits excepted.</p>
+</section>
+</main>
+<footer>Street layout traced from OpenStreetMap data, © OpenStreetMap contributors (openstreetmap.org/copyright). Building outlines and pin positions along each kerb are approximate. Number plates are blurred. The original videos are kept by the author.</footer>
+<div id="lb"><img id="lbimg" alt=""></div>
+<script>
+const PH=[{"n": 1, "src": "stills/b01.jpg", "th": "thumbs/b01.jpg", "sec": "BN1", "where": "Bruce Street, north side, Elizabeth St to Barrett St", "cap": "Bruce Street, north side, heading east from Elizabeth Street. Every bay taken.", "date": "Thursday 10 December 2026, 10:35 am", "srcvid": "IMG_6124 at 0:10", "x": 202.9, "y": 289.7, "rx": 203.6, "ry": 292.9, "h": 98}, {"n": 2, "src": "stills/b02.jpg", "th": "thumbs/b02.jpg", "sec": "BN1", "where": "Bruce Street, north side, Elizabeth St to Barrett St", "cap": "Bruce Street, north side, outside 1\u20137 Bruce Street. Every bay taken.", "date": "Thursday 10 December 2026, 10:35 am", "srcvid": "IMG_6124 at 0:20", "x": 239.0, "y": 294.8, "rx": 239.5, "ry": 298.2, "h": 98}, {"n": 3, "src": "stills/c01.jpg", "th": "thumbs/c01.jpg", "sec": "BN1", "where": "Bruce Street, north side, Elizabeth St to Barrett St", "cap": "Bruce Street, north side, near the laneway. Bays taken.", "date": "Thursday 10 December 2026, 10:35 am", "srcvid": "IMG_6124 at 0:29", "x": 272.4, "y": 300.1, "rx": 273.0, "ry": 303.2, "h": 98}, {"n": 4, "src": "stills/s01.jpg", "th": "thumbs/s01.jpg", "sec": "BN1", "where": "Bruce Street, north side, Elizabeth St to Barrett St", "cap": "Bruce Street, north side, heading east. Every bay taken.", "date": "Thursday 10 December 2026, 10:35 am", "srcvid": "IMG_6124 at 0:38", "x": 298.5, "y": 305.5, "rx": 299.3, "ry": 307.1, "h": 98}, {"n": 5, "src": "stills/c02.jpg", "th": "thumbs/c02.jpg", "sec": "BN1", "where": "Bruce Street, north side, Elizabeth St to Barrett St", "cap": "Bruce Street, north side, approaching Barrett Street. A tray truck in the bay.", "date": "Thursday 10 December 2026, 10:35 am", "srcvid": "IMG_6124 at 0:48", "x": 339.9, "y": 309.7, "rx": 340.0, "ry": 313.1, "h": 98}, {"n": 6, "src": "stills/c03.jpg", "th": "thumbs/c03.jpg", "sec": "BN1", "where": "Bruce Street, north side, Elizabeth St to Barrett St", "cap": "Bruce Street, north side, at the Barrett Street corner. Bays taken.", "date": "Thursday 10 December 2026, 10:36 am", "srcvid": "IMG_6124 at 0:58", "x": 375.3, "y": 315.6, "rx": 375.9, "ry": 318.4, "h": 98}, {"n": 7, "src": "stills/b03.jpg", "th": "thumbs/b03.jpg", "sec": "BN2", "where": "Bruce Street, north side, Barrett St to the CityLink end", "cap": "Bruce Street east of Barrett Street, north side. Cars along the kerb towards CityLink.", "date": "Thursday 10 December 2026, 10:36 am", "srcvid": "IMG_6124 at 1:34", "x": 485.7, "y": 331.6, "rx": 483.7, "ry": 334.5, "h": 98}, {"n": 8, "src": "stills/s02.jpg", "th": "thumbs/s02.jpg", "sec": "BN2", "where": "Bruce Street, north side, Barrett St to the CityLink end", "cap": "Bruce Street east of Barrett Street, north side. Full towards CityLink.", "date": "Thursday 10 December 2026, 10:36 am", "srcvid": "IMG_6124 at 1:44", "x": 514.5, "y": 334.6, "rx": 514.2, "ry": 338.7, "h": 98}, {"n": 9, "src": "stills/c04.jpg", "th": "thumbs/c04.jpg", "sec": "BN2", "where": "Bruce Street, north side, Barrett St to the CityLink end", "cap": "Bruce Street east of Barrett Street, north side. Cars along the kerb.", "date": "Thursday 10 December 2026, 10:37 am", "srcvid": "IMG_6124 at 1:56", "x": 551.8, "y": 339.7, "rx": 551.1, "ry": 343.7, "h": 98}, {"n": 10, "src": "stills/c05.jpg", "th": "thumbs/c05.jpg", "sec": "BN2", "where": "Bruce Street, north side, Barrett St to the CityLink end", "cap": "Bruce Street, north side, at the CityLink end. Bays taken.", "date": "Thursday 10 December 2026, 10:37 am", "srcvid": "IMG_6124 at 2:06", "x": 581.2, "y": 344.2, "rx": 581.6, "ry": 347.8, "h": 98}, {"n": 11, "src": "stills/c06.jpg", "th": "thumbs/c06.jpg", "sec": "BS1", "where": "Bruce Street, south side, CityLink end to opposite Barrett St", "cap": "Bruce Street, south side, at the CityLink end. Bay taken.", "date": "Thursday 10 December 2026, 10:37 am", "srcvid": "IMG_6125 at 0:02", "x": 583.9, "y": 366.9, "rx": 583.5, "ry": 363.3, "h": 280}, {"n": 12, "src": "stills/s03.jpg", "th": "thumbs/s03.jpg", "sec": "BS1", "where": "Bruce Street, south side, CityLink end to opposite Barrett St", "cap": "Bruce Street, south side, heading west from the CityLink end.", "date": "Thursday 10 December 2026, 10:37 am", "srcvid": "IMG_6125 at 0:12", "x": 547.7, "y": 362.1, "rx": 548.4, "ry": 358.1, "h": 278}, {"n": 13, "src": "stills/c07.jpg", "th": "thumbs/c07.jpg", "sec": "BS1", "where": "Bruce Street, south side, CityLink end to opposite Barrett St", "cap": "Bruce Street, south side, heading west. Bays taken.", "date": "Thursday 10 December 2026, 10:37 am", "srcvid": "IMG_6125 at 0:22", "x": 513.0, "y": 357.2, "rx": 513.3, "ry": 353.1, "h": 278}, {"n": 14, "src": "stills/s04.jpg", "th": "thumbs/s04.jpg", "sec": "BS1", "where": "Bruce Street, south side, CityLink end to opposite Barrett St", "cap": "The one empty marked 2P bay on Bruce Street, opposite Barrett Street.", "date": "Thursday 10 December 2026, 10:38 am", "srcvid": "IMG_6125 at 0:33", "x": 472.9, "y": 350.5, "rx": 474.9, "ry": 347.6, "h": 278}, {"n": 15, "src": "stills/c08.jpg", "th": "thumbs/c08.jpg", "sec": "BS1", "where": "Bruce Street, south side, CityLink end to opposite Barrett St", "cap": "Bruce Street, south side, just past the empty bay. Bay taken.", "date": "Thursday 10 December 2026, 10:38 am", "srcvid": "IMG_6125 at 0:41", "x": 446.5, "y": 343.5, "rx": 446.5, "ry": 343.5, "h": 278}, {"n": 16, "src": "stills/b04.jpg", "th": "thumbs/b04.jpg", "sec": "BS2", "where": "Bruce Street, south side, opposite Barrett St to Elizabeth St", "cap": "Bruce Street, south side, just west of Barrett Street. A ute in the first bay.", "date": "Thursday 10 December 2026, 10:38 am", "srcvid": "IMG_6125 at 1:00", "x": 380.4, "y": 337.9, "rx": 379.8, "ry": 335.1, "h": 279}, {"n": 17, "src": "stills/s06.jpg", "th": "thumbs/s06.jpg", "sec": "BS2", "where": "Bruce Street, south side, opposite Barrett St to Elizabeth St", "cap": "Bruce Street, south side, heading west towards 9\u201315 Bruce Street.", "date": "Thursday 10 December 2026, 10:38 am", "srcvid": "IMG_6125 at 1:14", "x": 340.5, "y": 332.5, "rx": 340.4, "ry": 329.1, "h": 279}, {"n": 18, "src": "stills/c09.jpg", "th": "thumbs/c09.jpg", "sec": "BS2", "where": "Bruce Street, south side, opposite Barrett St to Elizabeth St", "cap": "Bruce Street, south side, by the KEEP CLEAR roller door. Car in the next bay.", "date": "Thursday 10 December 2026, 10:38 am", "srcvid": "IMG_6125 at 1:25", "x": 309.1, "y": 325.8, "rx": 308.3, "ry": 324.2, "h": 279}, {"n": 19, "src": "stills/b05.jpg", "th": "thumbs/b05.jpg", "sec": "BS2", "where": "Bruce Street, south side, opposite Barrett St to Elizabeth St", "cap": "Bruce Street, south side, opposite 9\u201315 Bruce Street. Every bay taken.", "date": "Thursday 10 December 2026, 10:39 am", "srcvid": "IMG_6125 at 1:36", "x": 276.9, "y": 322.4, "rx": 276.3, "ry": 319.3, "h": 279}, {"n": 20, "src": "stills/b06.jpg", "th": "thumbs/b06.jpg", "sec": "BS2", "where": "Bruce Street, south side, opposite Barrett St to Elizabeth St", "cap": "Bruce Street, south side, nearing Elizabeth Street. Every bay taken.", "date": "Thursday 10 December 2026, 10:39 am", "srcvid": "IMG_6125 at 1:48", "x": 242.3, "y": 317.4, "rx": 241.8, "ry": 314.0, "h": 279}, {"n": 21, "src": "stills/s07.jpg", "th": "thumbs/s07.jpg", "sec": "BS2", "where": "Bruce Street, south side, opposite Barrett St to Elizabeth St", "cap": "Bruce Street, south side, nearing Elizabeth Street.", "date": "Thursday 10 December 2026, 10:39 am", "srcvid": "IMG_6125 at 2:00", "x": 208.0, "y": 311.9, "rx": 207.3, "ry": 308.7, "h": 279}, {"n": 22, "src": "stills/c10.jpg", "th": "thumbs/c10.jpg", "sec": "BS2", "where": "Bruce Street, south side, opposite Barrett St to Elizabeth St", "cap": "Bruce Street, south side, at the Elizabeth Street end. A truck in the last bay.", "date": "Thursday 10 December 2026, 10:39 am", "srcvid": "IMG_6125 at 2:11", "x": 176.0, "y": 303.6, "rx": 175.3, "ry": 303.8, "h": 279}, {"n": 23, "src": "stills/b07.jpg", "th": "thumbs/b07.jpg", "sec": "EE1", "where": "Elizabeth Street, east side, Bruce St to Arden St", "cap": "Elizabeth Street south of Bruce Street, east side: the first bay, taken.", "date": "Thursday 10 December 2026, 10:40 am", "srcvid": "IMG_6126 at 0:14", "x": 182.1, "y": 349.3, "rx": 182.2, "ry": 351.6, "h": 164}, {"n": 24, "src": "stills/b08.jpg", "th": "thumbs/b08.jpg", "sec": "EE1", "where": "Elizabeth Street, east side, Bruce St to Arden St", "cap": "Elizabeth Street south of Bruce Street, east side: the next bay, taken.", "date": "Thursday 10 December 2026, 10:40 am", "srcvid": "IMG_6126 at 0:20", "x": 190.1, "y": 370.7, "rx": 186.9, "ry": 368.6, "h": 164}, {"n": 25, "src": "stills/s08.jpg", "th": "thumbs/s08.jpg", "sec": "EE1", "where": "Elizabeth Street, east side, Bruce St to Arden St", "cap": "Elizabeth Street south of Bruce Street, east side.", "date": "Thursday 10 December 2026, 10:40 am", "srcvid": "IMG_6126 at 0:32", "x": 198.2, "y": 402.6, "rx": 196.6, "ry": 404.2, "h": 166}, {"n": 26, "src": "stills/s09.jpg", "th": "thumbs/s09.jpg", "sec": "EE1", "where": "Elizabeth Street, east side, Bruce St to Arden St", "cap": "A roadworks sign standing in a marked bay on Elizabeth Street.", "date": "Thursday 10 December 2026, 10:40 am", "srcvid": "IMG_6126 at 0:39", "x": 203.3, "y": 425.1, "rx": 201.9, "ry": 424.6, "h": 166}, {"n": 27, "src": "stills/c11.jpg", "th": "thumbs/c11.jpg", "sec": "EE1", "where": "Elizabeth Street, east side, Bruce St to Arden St", "cap": "Elizabeth Street, east side, at the Arden Street end. Bay taken.", "date": "Thursday 10 December 2026, 10:41 am", "srcvid": "IMG_6126 at 0:50", "x": 210.8, "y": 449.9, "rx": 208.9, "ry": 451.8, "h": 166}, {"n": 28, "src": "stills/c12.jpg", "th": "thumbs/c12.jpg", "sec": "EW", "where": "Elizabeth Street, west (mill) side, Arden St to Fink St", "cap": "Elizabeth Street, west (mill) side, at the Arden Street end. A truck and a car.", "date": "Thursday 10 December 2026, 10:42 am", "srcvid": "IMG_6128 at 0:08", "x": 194.6, "y": 466.0, "rx": 196.5, "ry": 464.1, "h": 346}, {"n": 29, "src": "stills/s10.jpg", "th": "thumbs/s10.jpg", "sec": "EW", "where": "Elizabeth Street, west (mill) side, Arden St to Fink St", "cap": "Elizabeth Street, west (mill) side, heading north from Arden Street.", "date": "Thursday 10 December 2026, 10:42 am", "srcvid": "IMG_6128 at 0:24", "x": 181.5, "y": 418.2, "rx": 184.5, "ry": 417.1, "h": 346}, {"n": 30, "src": "stills/b09.jpg", "th": "thumbs/b09.jpg", "sec": "EW", "where": "Elizabeth Street, west (mill) side, Arden St to Fink St", "cap": "Elizabeth Street, west (mill) side, heading north. Cars along the kerb.", "date": "Thursday 10 December 2026, 10:42 am", "srcvid": "IMG_6128 at 0:42", "x": 167.6, "y": 367.0, "rx": 170.8, "ry": 366.8, "h": 344}, {"n": 31, "src": "stills/b10.jpg", "th": "thumbs/b10.jpg", "sec": "EW", "where": "Elizabeth Street, west (mill) side, Arden St to Fink St", "cap": "Elizabeth Street, west (mill) side: a caravan and cars parked along the kerb.", "date": "Thursday 10 December 2026, 10:43 am", "srcvid": "IMG_6128 at 1:02", "x": 153.9, "y": 309.5, "rx": 154.6, "ry": 309.3, "h": 344}, {"n": 32, "src": "stills/c13.jpg", "th": "thumbs/c13.jpg", "sec": "EW", "where": "Elizabeth Street, west (mill) side, Arden St to Fink St", "cap": "Elizabeth Street, west (mill) side, past the mill entrance. Bay taken.", "date": "Thursday 10 December 2026, 10:43 am", "srcvid": "IMG_6128 at 1:15", "x": 141.9, "y": 274.6, "rx": 144.0, "ry": 273.6, "h": 343}, {"n": 33, "src": "stills/s11.jpg", "th": "thumbs/s11.jpg", "sec": "EW", "where": "Elizabeth Street, west (mill) side, Arden St to Fink St", "cap": "Elizabeth Street, west (mill) side, towards Fink Street.", "date": "Thursday 10 December 2026, 10:43 am", "srcvid": "IMG_6128 at 1:28", "x": 129.3, "y": 237.2, "rx": 132.1, "ry": 234.3, "h": 343}, {"n": 34, "src": "stills/b11.jpg", "th": "thumbs/b11.jpg", "sec": "EW", "where": "Elizabeth Street, west (mill) side, Arden St to Fink St", "cap": "Elizabeth Street, west (mill) side, nearing Fink Street. Cars along the kerb.", "date": "Thursday 10 December 2026, 10:43 am", "srcvid": "IMG_6128 at 1:34", "x": 123.1, "y": 215.2, "rx": 126.7, "ry": 216.4, "h": 343}, {"n": 35, "src": "stills/b12.jpg", "th": "thumbs/b12.jpg", "sec": "EW", "where": "Elizabeth Street, west (mill) side, Arden St to Fink St", "cap": "Elizabeth Street, west (mill) side, at the Fink Street end. The last bay, taken.", "date": "Thursday 10 December 2026, 10:44 am", "srcvid": "IMG_6128 at 2:02", "x": 102.6, "y": 137.1, "rx": 106.3, "ry": 137.0, "h": 346}, {"n": 36, "src": "stills/s12.jpg", "th": "thumbs/s12.jpg", "sec": "EE2", "where": "Elizabeth Street, east side, Fink St to Bruce St", "cap": "Elizabeth Street, east side, heading south from Fink Street.", "date": "Thursday 10 December 2026, 10:48 am", "srcvid": "IMG_6129 at 0:16", "x": 125.4, "y": 136.5, "rx": 121.7, "ry": 136.6, "h": 166}, {"n": 37, "src": "stills/b13.jpg", "th": "thumbs/b13.jpg", "sec": "EE2", "where": "Elizabeth Street, east side, Fink St to Bruce St", "cap": "Elizabeth Street, east side, at the laneway beside 31\u201335 Elizabeth Street.", "date": "Thursday 10 December 2026, 10:49 am", "srcvid": "IMG_6129 at 0:30", "x": 129.4, "y": 167.8, "rx": 129.4, "ry": 167.8, "h": 166}, {"n": 38, "src": "stills/b14.jpg", "th": "thumbs/b14.jpg", "sec": "EE2", "where": "Elizabeth Street, east side, Fink St to Bruce St", "cap": "Elizabeth Street, east side, south of the laneway. Bay taken.", "date": "Thursday 10 December 2026, 10:49 am", "srcvid": "IMG_6129 at 0:48", "x": 141.3, "y": 201.4, "rx": 139.6, "ry": 206.8, "h": 162}, {"n": 39, "src": "stills/s13.jpg", "th": "thumbs/s13.jpg", "sec": "EE2", "where": "Elizabeth Street, east side, Fink St to Bruce St", "cap": "Parking sign on Elizabeth Street: 2P, 7am\u201311pm, Mon\u2013Sun. Resident Permit Area 8 excepted.", "date": "Thursday 10 December 2026, 10:49 am", "srcvid": "IMG_6129 at 0:58", "x": 147.5, "y": 223.3, "rx": 146.9, "ry": 229.8, "h": 90}, {"n": 40, "src": "stills/s14.jpg", "th": "thumbs/s14.jpg", "sec": "EE2", "where": "Elizabeth Street, east side, Fink St to Bruce St", "cap": "The one empty marked 2P bay on this stretch of Elizabeth Street.", "date": "Thursday 10 December 2026, 10:49 am", "srcvid": "IMG_6129 at 1:04", "x": 150.5, "y": 245.5, "rx": 150.8, "ry": 242.1, "h": 162}, {"n": 41, "src": "stills/b15.jpg", "th": "thumbs/b15.jpg", "sec": "EE2", "where": "Elizabeth Street, east side, Fink St to Bruce St", "cap": "Elizabeth Street, east side, nearing Bruce Street. Bays taken.", "date": "Thursday 10 December 2026, 10:49 am", "srcvid": "IMG_6129 at 1:12", "x": 162.6, "y": 264.9, "rx": 156.1, "ry": 259.0, "h": 162}, {"n": 42, "src": "stills/b16.jpg", "th": "thumbs/b16.jpg", "sec": "FS", "where": "Fink Street, south side, Elizabeth St to Barrett St", "cap": "Fink Street, south side, heading east from Elizabeth Street. Bays taken.", "date": "Thursday 10 December 2026, 10:51 am", "srcvid": "IMG_6131 at 0:08", "x": 145.1, "y": 115.4, "rx": 143.8, "ry": 114.8, "h": 98}, {"n": 43, "src": "stills/b17.jpg", "th": "thumbs/b17.jpg", "sec": "FS", "where": "Fink Street, south side, Elizabeth St to Barrett St", "cap": "Fink Street, south side, beside the car park fence. Bays taken.", "date": "Thursday 10 December 2026, 10:52 am", "srcvid": "IMG_6131 at 0:18", "x": 174.0, "y": 118.8, "rx": 174.2, "ry": 118.9, "h": 98}, {"n": 44, "src": "stills/c14.jpg", "th": "thumbs/c14.jpg", "sec": "FS", "where": "Fink Street, south side, Elizabeth St to Barrett St", "cap": "Fink Street, south side. Bay taken.", "date": "Thursday 10 December 2026, 10:52 am", "srcvid": "IMG_6131 at 0:26", "x": 196.2, "y": 124.7, "rx": 197.7, "ry": 122.0, "h": 98}, {"n": 45, "src": "stills/c15.jpg", "th": "thumbs/c15.jpg", "sec": "FS", "where": "Fink Street, south side, Elizabeth St to Barrett St", "cap": "Fink Street, south side, at a driveway. Cars in the bays either side.", "date": "Thursday 10 December 2026, 10:52 am", "srcvid": "IMG_6131 at 0:36", "x": 228.1, "y": 126.0, "rx": 228.1, "ry": 126.0, "h": 98}, {"n": 46, "src": "stills/s15.jpg", "th": "thumbs/s15.jpg", "sec": "FS", "where": "Fink Street, south side, Elizabeth St to Barrett St", "cap": "Fink Street, south side, heading east.", "date": "Thursday 10 December 2026, 10:52 am", "srcvid": "IMG_6131 at 0:48", "x": 261.0, "y": 134.2, "rx": 260.9, "ry": 130.4, "h": 98}, {"n": 47, "src": "stills/c16.jpg", "th": "thumbs/c16.jpg", "sec": "FS", "where": "Fink Street, south side, Elizabeth St to Barrett St", "cap": "Fink Street, south side, towards Barrett Street. Bays taken.", "date": "Thursday 10 December 2026, 10:52 am", "srcvid": "IMG_6131 at 0:58", "x": 292.4, "y": 136.8, "rx": 291.3, "ry": 134.4, "h": 98}, {"n": 48, "src": "stills/c17.jpg", "th": "thumbs/c17.jpg", "sec": "FS", "where": "Fink Street, south side, Elizabeth St to Barrett St", "cap": "Fink Street, south side, at the Barrett Street end. Bays taken.", "date": "Thursday 10 December 2026, 10:52 am", "srcvid": "IMG_6131 at 1:12", "x": 333.5, "y": 143.8, "rx": 333.4, "ry": 140.0, "h": 98}, {"n": 49, "src": "stills/s16.jpg", "th": "thumbs/s16.jpg", "sec": "FN", "where": "Fink Street, north side, Barrett St to Elizabeth St", "cap": "Fink Street, north side, heading west from Barrett Street.", "date": "Thursday 10 December 2026, 10:53 am", "srcvid": "IMG_6132 at 0:06", "x": 333.0, "y": 121.1, "rx": 333.1, "ry": 124.9, "h": 278}, {"n": 50, "src": "stills/b18.jpg", "th": "thumbs/b18.jpg", "sec": "FN", "where": "Fink Street, north side, Barrett St to Elizabeth St", "cap": "Fink Street, north side, heading west. Bays taken.", "date": "Thursday 10 December 2026, 10:53 am", "srcvid": "IMG_6132 at 0:20", "x": 282.9, "y": 116.0, "rx": 283.9, "ry": 118.4, "h": 278}, {"n": 51, "src": "stills/c18.jpg", "th": "thumbs/c18.jpg", "sec": "FN", "where": "Fink Street, north side, Barrett St to Elizabeth St", "cap": "Fink Street, north side, between driveways. Bay taken.", "date": "Thursday 10 December 2026, 10:53 am", "srcvid": "IMG_6132 at 0:29", "x": 260.3, "y": 111.4, "rx": 260.5, "ry": 115.2, "h": 278}, {"n": 52, "src": "stills/b19.jpg", "th": "thumbs/b19.jpg", "sec": "FN", "where": "Fink Street, north side, Barrett St to Elizabeth St", "cap": "Fink Street, north side, nearing Elizabeth Street. Bay taken.", "date": "Thursday 10 December 2026, 10:53 am", "srcvid": "IMG_6132 at 0:42", "x": 208.4, "y": 105.4, "rx": 206.7, "ry": 108.1, "h": 278}, {"n": 53, "src": "stills/s17.jpg", "th": "thumbs/s17.jpg", "sec": "FN", "where": "Fink Street, north side, Barrett St to Elizabeth St", "cap": "Fink Street sign: Loading Zone 30 minutes and 2P, both 7am\u20137pm Mon\u2013Fri only.", "date": "Thursday 10 December 2026, 10:54 am", "srcvid": "IMG_6132 at 1:04", "x": 124.1, "y": 106.2, "rx": 129.4, "ry": 97.8, "h": 0}, {"n": 54, "src": "stills/s24.jpg", "th": "thumbs/s24.jpg", "sec": "", "where": "Fink Street, north side, at the Elizabeth Street end", "cap": "Loading zone at the Elizabeth Street end of Fink Street (7am\u20137pm Mon\u2013Fri). On weekends this kerb has no restriction.", "date": "Thursday 10 December 2026, 10:54 am", "srcvid": "photo IMG_6133", "x": 133.1, "y": 85.7, "rx": 129.2, "ry": 94.6, "h": 80}, {"n": 55, "src": "stills/s18.jpg", "th": "thumbs/s18.jpg", "sec": "BW", "where": "Barrett Street, west side, Fink St to Bruce St", "cap": "Barrett Street, west side: skip bins sitting in the parking lane.", "date": "Thursday 10 December 2026, 10:59 am", "srcvid": "IMG_6134 at 1:11", "x": 373.8, "y": 189.8, "rx": 379.2, "ry": 197.4, "h": 165}, {"n": 56, "src": "stills/s19.jpg", "th": "thumbs/s19.jpg", "sec": "BW", "where": "Barrett Street, west side, Fink St to Bruce St", "cap": "The one empty marked bay on Barrett Street, just past the skip bins.", "date": "Thursday 10 December 2026, 10:59 am", "srcvid": "IMG_6134 at 1:14", "x": 378.8, "y": 211.7, "rx": 381.0, "ry": 204.2, "h": 165}, {"n": 57, "src": "stills/b20.jpg", "th": "thumbs/b20.jpg", "sec": "BW", "where": "Barrett Street, west side, Fink St to Bruce St", "cap": "Barrett Street, west side, heading south. Bays taken.", "date": "Thursday 10 December 2026, 10:59 am", "srcvid": "IMG_6134 at 1:24", "x": 385.2, "y": 233.9, "rx": 388.3, "ry": 231.2, "h": 165}, {"n": 58, "src": "stills/b21.jpg", "th": "thumbs/b21.jpg", "sec": "BW", "where": "Barrett Street, west side, Fink St to Bruce St", "cap": "Barrett Street, west side, near Bruce Street. Bay taken.", "date": "Thursday 10 December 2026, 10:59 am", "srcvid": "IMG_6134 at 1:48", "x": 398.8, "y": 287.5, "rx": 404.8, "ry": 291.9, "h": 165}, {"n": 59, "src": "stills/b22.jpg", "th": "thumbs/b22.jpg", "sec": "BW", "where": "Barrett Street, west side, Fink St to Bruce St", "cap": "Barrett Street, west side, at the Bruce Street end. Bay taken.", "date": "Thursday 10 December 2026, 10:59 am", "srcvid": "IMG_6134 at 1:52", "x": 410.5, "y": 306.9, "rx": 407.6, "ry": 302.0, "h": 165}, {"n": 60, "src": "stills/s20.jpg", "th": "thumbs/s20.jpg", "sec": "BE", "where": "Barrett Street, east side, Bruce St to Fink St", "cap": "Barrett Street, east side, heading north from Bruce Street.", "date": "Thursday 10 December 2026, 11:00 am", "srcvid": "IMG_6135 at 0:12", "x": 421.3, "y": 284.1, "rx": 418.3, "ry": 284.5, "h": 345}, {"n": 61, "src": "stills/c19.jpg", "th": "thumbs/c19.jpg", "sec": "BE", "where": "Barrett Street, east side, Bruce St to Fink St", "cap": "Barrett Street, east side, heading north. Bay taken.", "date": "Thursday 10 December 2026, 11:00 am", "srcvid": "IMG_6135 at 0:22", "x": 411.4, "y": 259.2, "rx": 411.4, "ry": 259.2, "h": 345}, {"n": 62, "src": "stills/c20.jpg", "th": "thumbs/c20.jpg", "sec": "BE", "where": "Barrett Street, east side, Bruce St to Fink St", "cap": "Barrett Street, east side. Car in the bay ahead.", "date": "Thursday 10 December 2026, 11:00 am", "srcvid": "IMG_6135 at 0:33", "x": 407.9, "y": 231.9, "rx": 404.1, "ry": 232.2, "h": 345}, {"n": 63, "src": "stills/c21.jpg", "th": "thumbs/c21.jpg", "sec": "BE", "where": "Barrett Street, east side, Bruce St to Fink St", "cap": "Barrett Street, east side. Bay taken.", "date": "Thursday 10 December 2026, 11:00 am", "srcvid": "IMG_6135 at 0:44", "x": 400.6, "y": 205.2, "rx": 396.8, "ry": 205.2, "h": 345}, {"n": 64, "src": "stills/s21.jpg", "th": "thumbs/s21.jpg", "sec": "BE", "where": "Barrett Street, east side, Bruce St to Fink St", "cap": "Barrett Street, east side, nearing Fink Street.", "date": "Thursday 10 December 2026, 11:01 am", "srcvid": "IMG_6135 at 0:54", "x": 395.5, "y": 182.9, "rx": 390.4, "ry": 181.6, "h": 345}, {"n": 65, "src": "stills/c22.jpg", "th": "thumbs/c22.jpg", "sec": "BE", "where": "Barrett Street, east side, Bruce St to Fink St", "cap": "Barrett Street, east side, nearing Fink Street. Bay taken.", "date": "Thursday 10 December 2026, 11:01 am", "srcvid": "IMG_6135 at 1:00", "x": 384.4, "y": 163.0, "rx": 386.3, "ry": 166.4, "h": 345}, {"n": "P", "cp": true, "gallery": [{"src": "carpark/c3.jpg", "th": "carpark/t_c3.jpg", "cap": "From the Elizabeth Street fence: cars parked several deep across the car park.", "srcvid": "IMG_6130 at 0:03"}, {"src": "carpark/c8.jpg", "th": "carpark/t_c8.jpg", "cap": "Cars packed in rows behind the fence.", "srcvid": "IMG_6130 at 0:08"}, {"src": "carpark/c12.jpg", "th": "carpark/t_c12.jpg", "cap": "Further along the fence: utes and cars filling the space.", "srcvid": "IMG_6130 at 0:12"}, {"src": "carpark/c19.jpg", "th": "carpark/t_c19.jpg", "cap": "Inside the gate: a full row of utes and cars.", "srcvid": "IMG_6130 at 0:19"}, {"src": "carpark/c27.jpg", "th": "carpark/t_c27.jpg", "cap": "The driving aisle, with cars parked tight along its edge. The aisle has to stay clear for cars to get in and out.", "srcvid": "IMG_6130 at 0:27"}, {"src": "carpark/c32.jpg", "th": "carpark/t_c32.jpg", "cap": "A row of cars and a van facing the driving aisle.", "srcvid": "IMG_6130 at 0:32"}, {"src": "carpark/c35.jpg", "th": "carpark/t_c35.jpg", "cap": "The open area along the back wall. Cars parked here would block in the cars around them.", "srcvid": "IMG_6130 at 0:35"}, {"src": "carpark/c40.jpg", "th": "carpark/t_c40.jpg", "cap": "Looking across the car park: cars along the far side, with the middle kept clear to drive through.", "srcvid": "IMG_6130 at 0:40"}], "sec": "", "where": "Car park on Elizabeth Street near Fink Street (free to the public)", "date": "Thursday 10 December 2026, 10:50\u201310:51 am", "src": "carpark/c3.jpg", "cap": "From the Elizabeth Street fence: cars parked several deep across the car park.", "srcvid": "IMG_6130"}]; const NS='http://www.w3.org/2000/svg';
+const pins=document.getElementById('pins'); let cur=0;
+const cones=document.createElementNS(NS,'g'); cones.id='cones'; pins.parentNode.insertBefore(cones,pins);
+function cone(h){const r=34,a1=(h-25-90)*Math.PI/180,a2=(h+25-90)*Math.PI/180;
+ return `M0,0 L${(r*Math.cos(a1)).toFixed(1)},${(r*Math.sin(a1)).toFixed(1)} A${r},${r} 0 0 1 ${(r*Math.cos(a2)).toFixed(1)},${(r*Math.sin(a2)).toFixed(1)} Z`;}
+PH.forEach((p,i)=>{
+ if(p.cp) return;
+ const cg=document.createElementNS(NS,'g'); cg.setAttribute('class','spot'); cg.setAttribute('transform',`translate(${p.rx},${p.ry})`);
+ cg.innerHTML=`<path class="cone" d="${cone(p.h)}"/><circle r="2.4"/>`+(Math.hypot(p.x-p.rx,p.y-p.ry)>4?`<line x1="0" y1="0" x2="${p.x-p.rx}" y2="${p.y-p.ry}"/>`:''); cones.appendChild(cg); p.cg=cg;
+ const g=document.createElementNS(NS,'g'); g.setAttribute('class','pin'); g.setAttribute('transform',`translate(${p.x},${p.y})`);
+ g.setAttribute('tabindex','0'); g.setAttribute('role','button'); g.setAttribute('aria-label',`Still ${p.n}: ${p.where}`);
+ g.innerHTML=`<circle r="10.5"/><text y="4" text-anchor="middle">${p.n}</text>`;
+ g.addEventListener('click',()=>show(i)); g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}});
+ p.el=g; pins.appendChild(g);});
+function hlSec(id){document.querySelectorAll('[data-sec]').forEach(e=>e.classList.toggle('hl',!!id&&e.dataset.sec===id));}
+const NST=PH.filter(p=>!p.cp).length, CPI=PH.findIndex(p=>p.cp), cpk=document.getElementById('cpark'); let gi=0;
+const gs=document.getElementById('gstrip');
+PH[CPI].gallery.forEach((g,k)=>{const b=document.createElement('button'); b.innerHTML=`<img src="${g.th}" alt="Car park photo ${k+1}">`; b.onclick=()=>show(CPI,k); gs.appendChild(b);});
+function show(i,g){cur=(i+PH.length)%PH.length; const p=PH[cur]; gi=g||0;
+ PH.forEach(q=>{if(q.el){q.el.classList.toggle('on',q===p); q.cg.classList.toggle('on',q===p)}}); if(p.el) pins.appendChild(p.el);
+ cpk.classList.toggle('on',!!p.cp); gs.hidden=!p.cp;
+ const img=document.getElementById('pimg');
+ if(p.cp){const G=p.gallery[gi]; img.src=G.src; img.alt=`Car park photo ${gi+1}`;
+  document.getElementById('pnum').textContent=`Car park · photo ${gi+1} of ${p.gallery.length}`;
+  document.getElementById('pcap').textContent=G.cap; document.getElementById('pmeta').textContent=`${p.date} · from ${G.srcvid}`;
+  [...gs.children].forEach((b,k)=>b.classList.toggle('on',k===gi));}
+ else{img.src=p.src; img.alt=`Still ${p.n}: ${p.where}`; document.getElementById('pnum').textContent=`Still ${p.n} of ${NST}`;
+  document.getElementById('pcap').textContent=p.cap; document.getElementById('pmeta').textContent=`${p.date} · from ${p.srcvid}`;}
+ document.getElementById('pwhere').textContent=p.where; hlSec(p.sec);}
+function step(d){const p=PH[cur]; if(p.cp&&gi+d>=0&&gi+d<p.gallery.length){show(cur,gi+d);return;}
+ const n=(cur+d+PH.length)%PH.length; show(n, PH[n].cp&&d<0?PH[n].gallery.length-1:0);}
+cpk.addEventListener('click',()=>show(CPI,0)); cpk.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(CPI,0)}});
+document.querySelectorAll('[data-sec]').forEach(e=>e.addEventListener('click',()=>{const k=PH.findIndex(p=>p.sec===e.dataset.sec); if(k>=0) show(k);}));
+document.getElementById('prev').onclick=()=>step(-1); document.getElementById('next').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{const lb=document.getElementById('lb'); if(lb.classList.contains('show')){if(e.key==='Escape')lb.classList.remove('show');return;}
+ if(e.key==='ArrowRight')step(1); if(e.key==='ArrowLeft')step(-1);});
+document.getElementById('fig').onclick=()=>{document.getElementById('lbimg').src=PH[cur].cp?PH[cur].gallery[gi].src:PH[cur].src;document.getElementById('lb').classList.add('show')};
+document.getElementById('lb').onclick=()=>document.getElementById('lb').classList.remove('show');
+// zoom and drag (viewBox based)
+const map=document.getElementById('map'); const base=map.dataset.base.split(' ').map(Number); let vb=base.slice();
+function zoomed(){return vb[2]<base[2]-0.5;}
+function setVB(){map.setAttribute('viewBox',vb.map(v=>v.toFixed(1)).join(' ')); map.style.touchAction=zoomed()?'none':'manipulation';}
+function zoom(f,cx,cy){const nw=Math.min(base[2],Math.max(base[2]/5,vb[2]*f)); const k=nw/vb[2]; if(cx===undefined){cx=vb[0]+vb[2]/2;cy=vb[1]+vb[3]/2;}
+ vb=[cx-(cx-vb[0])*k, cy-(cy-vb[1])*k, nw, vb[3]*k]; clamp(); setVB();}
+function clamp(){vb[0]=Math.min(Math.max(vb[0],base[0]-vb[2]*0.2),base[0]+base[2]-vb[2]*0.8); vb[1]=Math.min(Math.max(vb[1],base[1]-vb[3]*0.2),base[1]+base[3]-vb[3]*0.8);}
+document.getElementById('zin').onclick=()=>zoom(1/1.5); document.getElementById('zout').onclick=()=>zoom(1.5);
+document.getElementById('zreset').onclick=()=>{vb=base.slice();setVB();};
+map.addEventListener('dblclick',e=>{const r=map.getBoundingClientRect(); zoom(1/1.6, vb[0]+(e.clientX-r.left)/r.width*vb[2], vb[1]+(e.clientY-r.top)/r.height*vb[3]);});
+let drag=null, moved=false;
+map.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&!zoomed())return; drag={x:e.clientX,y:e.clientY,vb:vb.slice()}; moved=false;});
+window.addEventListener('pointermove',e=>{if(!drag)return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y; if(!moved&&Math.hypot(dx,dy)<5)return;
+ moved=true; map.classList.add('drag'); const r=map.getBoundingClientRect(); vb[0]=drag.vb[0]-dx/r.width*vb[2]; vb[1]=drag.vb[1]-dy/r.height*vb[3]; clamp(); setVB();});
+window.addEventListener('pointerup',()=>{drag=null; map.classList.remove('drag');});
+map.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false;}},true);
+// always open on still 1 (also when Safari restores the page from its back/forward cache)
+const FIRST=Math.max(0,PH.findIndex(p=>p.n===1));
+show(FIRST); window.addEventListener('pageshow',e=>{if(e.persisted) show(FIRST);});
+</script></body></html>
